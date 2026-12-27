@@ -84,10 +84,4 @@ Matches the architecture document's folder plan exactly:
 - No automated test suite (add one under §14 of the architecture doc's roadmap if
   your course requires it — PHPUnit against a test database is the natural fit).
 
-## Default login
 
-| Username | Password |
-|---|---|
-| `admin` | `admin123` |
-
-Change it after your first login.
