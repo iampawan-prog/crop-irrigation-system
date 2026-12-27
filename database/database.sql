@@ -10,25 +10,63 @@ CREATE DATABASE IF NOT EXISTS crop_irrigation_system
 USE crop_irrigation_system;
 
 -- ---------------------------------------------------------
--- users  (standalone — single-user version, see architecture §8)
+-- users  (administrators and farmers; see database/migrations/001_farmer_portal.sql)
 -- ---------------------------------------------------------
 CREATE TABLE users (
   user_id       INT AUTO_INCREMENT PRIMARY KEY,
   username      VARCHAR(50)  NOT NULL UNIQUE,
   email         VARCHAR(100) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
-  created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+  role          ENUM('admin','farmer') NOT NULL DEFAULT 'farmer',
+  is_active     TINYINT(1)   NOT NULL DEFAULT 1,
+  last_login_at DATETIME     NULL DEFAULT NULL,
+  created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP    NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_users_role (role)
 ) ENGINE=InnoDB;
 
--- Default login: username = admin / password = admin123
-INSERT INTO users (username, email, password_hash) VALUES
-('admin', 'admin@farm.local', '$2y$10$92IXUNpkjO0rOQ5by1jrQOZfKMcmVBUqQeGL6ZvDR16Jm.9y5RQBu');
+-- Default administrator: username = admin / password = admin123
+-- (change it after the first login: account menu -> Change password)
+INSERT INTO users (username, email, password_hash, role) VALUES
+('admin', 'admin@farm.local', '$2y$10$zk3.x7cLjJ5qTuvvw8gMBe38if/8efk0jY29IkKb8JcFTrnVh090.', 'admin');
+
+-- ---------------------------------------------------------
+-- farmer_profiles  (one row per farmer account)
+-- ---------------------------------------------------------
+CREATE TABLE farmer_profiles (
+  user_id      INT          NOT NULL PRIMARY KEY,
+  full_name    VARCHAR(100) NOT NULL,
+  phone        VARCHAR(20)  DEFAULT NULL,
+  address      VARCHAR(255) DEFAULT NULL,
+  municipality VARCHAR(100) DEFAULT NULL,
+  district     VARCHAR(50)  DEFAULT NULL,
+  province     VARCHAR(50)  DEFAULT NULL,
+  farm_name    VARCHAR(100) DEFAULT NULL,
+  created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at   TIMESTAMP    NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_profile_user FOREIGN KEY (user_id) REFERENCES users(user_id)
+    ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------
+-- login_attempts  (registration throttling)
+-- ---------------------------------------------------------
+CREATE TABLE login_attempts (
+  attempt_id   BIGINT AUTO_INCREMENT PRIMARY KEY,
+  identifier   VARCHAR(100) NOT NULL,
+  ip_address   VARCHAR(45)  NOT NULL,
+  attempt_type ENUM('login','register') NOT NULL DEFAULT 'login',
+  attempted_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_attempt_identifier (attempt_type, identifier, attempted_at),
+  INDEX idx_attempt_ip (attempt_type, ip_address, attempted_at)
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------
 -- crops  (central entity)
 -- ---------------------------------------------------------
 CREATE TABLE crops (
   crop_id               INT AUTO_INCREMENT PRIMARY KEY,
+  user_id               INT DEFAULT NULL COMMENT 'owner farmer; NULL = unassigned / admin-managed',
   crop_name             VARCHAR(100) NOT NULL,
   crop_type             VARCHAR(50)  NOT NULL,
   variety               VARCHAR(100) DEFAULT NULL,
@@ -37,7 +75,10 @@ CREATE TABLE crops (
   area                  DECIMAL(10,2) DEFAULT NULL COMMENT 'area in hectares',
   status                ENUM('Planned','Growing','Ready for Harvest','Harvested') NOT NULL DEFAULT 'Planned',
   notes                 TEXT DEFAULT NULL,
-  created_at            TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  created_at            TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_crops_user (user_id),
+  CONSTRAINT fk_crops_user FOREIGN KEY (user_id) REFERENCES users(user_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------

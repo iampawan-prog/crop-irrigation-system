@@ -1,5 +1,9 @@
 # Crop & Irrigation Management System
 
+> **Now with a Farmer Portal.** Farmers register themselves and manage their own private
+> crops, irrigation, fertilizer and harvest records; the administrator keeps full control.
+> See `CHANGES.md` (what changed) and `docs/TESTING.md` (what was tested).
+
 A web-based farm record-keeping system built with PHP, MySQL, Bootstrap 5, and Chart.js.
 Built against the Phase 1 architecture document — see that document for the full
 functional/non-functional requirements, ER diagram, and DFDs this implementation follows.
@@ -7,7 +11,23 @@ functional/non-functional requirements, ER diagram, and DFDs this implementation
 ## Stack
 HTML5, CSS3, Bootstrap 5, vanilla JavaScript · PHP 8 (PDO) · MySQL/MariaDB · Chart.js · XAMPP
 
-## Setup (XAMPP)
+## Upgrading an existing installation (you already have the admin panel running)
+
+1. **Back up** the database (phpMyAdmin -> Export).
+2. Copy the new project files over the old folder (keep the folder name `crop-irrigation-system`).
+3. In phpMyAdmin select `crop_irrigation_system` -> **Import** -> `database/migrations/001_farmer_portal.sql`. Run it **once**.
+4. Log in as admin as before (your password is not changed). The new **Farmers** menu appears.
+   Existing crops stay *Unassigned*; open a crop -> Edit to give it to a farmer.
+5. Farmers sign up at `http://localhost/crop-irrigation-system/auth/register.php`.
+
+To undo: import `database/migrations/001_farmer_portal_rollback.sql` (deletes farmer accounts, keeps all crop data).
+
+## Sales and Purchases
+
+Sales and Purchases are available to authenticated farmers under `/farmer/sales/` and `/farmer/purchases/`.
+To enable them, back up the database and import `database/migrations/002_sales_purchase.sql` after the Farmer Portal schema is present. This migration is not run automatically.
+
+## Setup (XAMPP) - fresh install
 
 1. **Copy the project folder** into your XAMPP `htdocs` directory, so the path is:
    `C:\xampp\htdocs\crop-irrigation-system` (Windows) or `/Applications/XAMPP/htdocs/crop-irrigation-system` (Mac).
@@ -26,11 +46,8 @@ HTML5, CSS3, Bootstrap 5, vanilla JavaScript · PHP 8 (PDO) · MySQL/MariaDB · 
 
 5. **Visit the app**: `http://localhost/crop-irrigation-system`
 
-6. **Log in** with the seeded demo account:
-   - Username: `admin`
-   - Password: `admin123`
-
-   Change this password immediately from the account menu → **Change password**.
+6. **Log in** with the seeded administrator account (username `admin`, password `admin123`; you can also use the
+   email `admin@farm.local`). Change this password immediately from the account menu -> **Change password**.
 
 ## Project structure
 
@@ -79,9 +96,15 @@ Matches the architecture document's folder plan exactly:
 
 ## Known limitations (by design, per the proposal's scope)
 
-- Single-user/single-role system — no multi-user or per-user data ownership yet.
+- Two roles only (administrator and farmer). No email verification or "forgot password" (needs a mail server).
 - No IoT sensor integration or AI features.
 - No automated test suite (add one under §14 of the architecture doc's roadmap if
   your course requires it — PHPUnit against a test database is the natural fit).
 
+## Default login (fresh installs only)
 
+| Username | Password |
+|---|---|
+| `admin` | `admin123` |
+
+Change it after your first login. Upgraded installations keep their existing administrator password.

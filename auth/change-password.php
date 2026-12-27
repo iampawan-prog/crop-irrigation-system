@@ -27,6 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $upd = $pdo->prepare('UPDATE users SET password_hash = ? WHERE user_id = ?');
             $upd->execute([$newHash, $_SESSION['user_id']]);
 
+            session_regenerate_id(true);
             flash('success', 'Password updated successfully.');
             redirect(basePath() . '/dashboard/index.php');
         }
@@ -50,6 +51,7 @@ include __DIR__ . '/../includes/header.php';
         <?php endif; ?>
 
         <form method="post" action="" novalidate>
+          <?= csrfField() ?>
           <div class="mb-3">
             <label class="form-label">Current password</label>
             <input type="password" class="form-control" name="current_password" required>

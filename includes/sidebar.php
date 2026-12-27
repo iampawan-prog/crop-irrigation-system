@@ -1,4 +1,4 @@
-<?php $base = basePath(); ?>
+<?php $base = basePath(); $__su = currentUser(); ?>
 <aside class="app-sidebar">
   <div class="brand">
     <span class="brand-mark"><i class="bi bi-flower2 me-1"></i>Harvest Ledger</span>
@@ -10,18 +10,9 @@
       <i class="bi bi-grid-1x2"></i> Dashboard
     </a>
 
-    <div class="nav-section-label">Records</div>
-    <a class="nav-link <?= $activeNav === 'crops' ? 'active' : '' ?>" href="<?= $base ?>/crops/index.php">
-      <i class="bi bi-flower1"></i> Crops
-    </a>
-    <a class="nav-link <?= $activeNav === 'irrigation' ? 'active' : '' ?>" href="<?= $base ?>/irrigation/index.php">
-      <i class="bi bi-droplet"></i> Irrigation
-    </a>
-    <a class="nav-link <?= $activeNav === 'fertilizers' ? 'active' : '' ?>" href="<?= $base ?>/fertilizers/index.php">
-      <i class="bi bi-moisture"></i> Fertilizers
-    </a>
-    <a class="nav-link <?= $activeNav === 'harvest' ? 'active' : '' ?>" href="<?= $base ?>/harvest/index.php">
-      <i class="bi bi-basket"></i> Harvest
+    <div class="nav-section-label">Management</div>
+    <a class="nav-link <?= $activeNav === 'farmers' ? 'active' : '' ?>" href="<?= $base ?>/admin/farmers/index.php">
+      <i class="bi bi-people"></i> Farmers
     </a>
 
     <div class="nav-section-label">Insights</div>
@@ -31,6 +22,6 @@
   </nav>
 
   <div class="sidebar-foot">
-    Signed in as<br><strong style="color:#E9EFE6;"><?= h($_SESSION['username'] ?? '') ?></strong>
+    Signed in as<br><strong style="color:#E9EFE6;"><?= h($__su['username'] ?? '') ?></strong> <span class="badge bg-light text-dark ms-1">Admin</span>
   </div>
 </aside>

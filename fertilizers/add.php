@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
+denyAdminOperationalAccess();
 
 $pdo = getDB();
 $crops = getAllCrops($pdo);
@@ -73,6 +74,7 @@ include __DIR__ . '/../includes/header.php';
 
         <?php if ($crops): ?>
         <form method="post" action="" novalidate>
+<?= csrfField() ?>
           <div class="row g-3">
             <div class="col-md-6">
               <label class="form-label">Crop *</label>

@@ -1,14 +1,12 @@
 <?php
-session_start();
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/auth_core.php';
 
-$_SESSION = [];
-if (ini_get('session.use_cookies')) {
-    $params = session_get_cookie_params();
-    setcookie(session_name(), '', time() - 42000, $params['path'], $params['domain'], $params['secure'], $params['httponly']);
+// Logging out changes state, so it only works as a POST with a valid CSRF token.
+// A plain link or an image tag on another site cannot log anybody out.
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    redirect(isLoggedIn() ? roleHome(currentUser()['role']) : basePath() . '/auth/login.php');
 }
-session_destroy();
+csrfVerifyOrFail();
 
-session_start();
-flash('success', 'You have been logged out.');
+destroySession('success', 'You have been logged out.');
 redirect(basePath() . '/auth/login.php');

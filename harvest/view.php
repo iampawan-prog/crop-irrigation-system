@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
+denyAdminOperationalAccess();
 
 $pdo = getDB();
 $id = $_GET['id'] ?? null;
@@ -42,6 +43,7 @@ include __DIR__ . '/../includes/header.php';
   <div class="card-footer d-flex gap-2 bg-white">
     <a href="edit.php?id=<?= (int) $r['harvest_id'] ?>" class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil"></i> Edit</a>
     <form action="delete.php" method="post" class="confirm-delete" data-confirm-message="Delete this harvest record?">
+<?= csrfField() ?>
       <input type="hidden" name="harvest_id" value="<?= (int) $r['harvest_id'] ?>">
       <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i> Delete</button>
     </form>

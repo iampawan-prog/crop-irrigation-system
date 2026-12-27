@@ -1,10 +1,7 @@
 <?php
-session_start();
-require_once __DIR__ . '/config/database.php';
-require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/auth_core.php';
 
-if (!empty($_SESSION['user_id'])) {
-    redirect(basePath() . '/dashboard/index.php');
-} else {
-    redirect(basePath() . '/auth/login.php');
+if (isLoggedIn()) {
+    redirect(roleHome(currentUser()['role']));
 }
+redirect(basePath() . '/auth/login.php');

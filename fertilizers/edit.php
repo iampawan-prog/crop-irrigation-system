@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
+denyAdminOperationalAccess();
 
 $pdo = getDB();
 $units = ['kg', 'g', 'L', 'mL', 'bag'];
@@ -81,6 +82,7 @@ include __DIR__ . '/../includes/header.php';
         <?php endif; ?>
 
         <form method="post" action="" novalidate>
+<?= csrfField() ?>
           <input type="hidden" name="fertilizer_id" value="<?= (int) $id ?>">
           <div class="row g-3">
             <div class="col-md-6">

@@ -109,3 +109,70 @@ function cropExists(PDO $pdo, $cropId): bool
     $stmt->execute([$cropId]);
     return (bool) $stmt->fetchColumn();
 }
+
+/**
+ * Accept a post-login redirect target only if it is a path inside this
+ * application (prevents open redirects). Returns null when unsafe.
+ */
+function safeRedirectPath(?string $target): ?string
+{
+    if ($target === null || $target === '') {
+        return null;
+    }
+    $base = basePath() . '/';
+    if (strncmp($target, $base, strlen($base)) !== 0) {
+        return null;                       // must start with /crop-irrigation-system/
+    }
+    if (preg_match('~[\x00-\x1F\x7F\\\\]|//|://~', $target)) {
+        return null;                       // no control chars, backslashes, // or schemes
+    }
+    return $target;
+}
+
+/** Farmer accounts (for the admin's owner dropdowns and filters). */
+function getAllFarmers(PDO $pdo): array
+{
+    $stmt = $pdo->query(
+        "SELECT u.user_id, u.username, u.is_active, COALESCE(p.full_name, u.username) AS name
+         FROM users u LEFT JOIN farmer_profiles p ON p.user_id = u.user_id
+         WHERE u.role = 'farmer' ORDER BY name ASC"
+    );
+    return $stmt->fetchAll();
+}
+
+/** Returns the farmer's user_id if $id is an existing farmer account, otherwise null. */
+function validFarmerId(PDO $pdo, $id): ?int
+{
+    if (!ctype_digit((string) $id)) {
+        return null;
+    }
+    $stmt = $pdo->prepare("SELECT user_id FROM users WHERE user_id = ? AND role = 'farmer'");
+    $stmt->execute([$id]);
+    $found = $stmt->fetchColumn();
+    return $found ? (int) $found : null;
+}
+
+/* ---- Fallbacks so the app also runs when PHP's mbstring extension is disabled ---- */
+if (!function_exists('mb_strlen')) {
+    function mb_strlen(string $s, ?string $encoding = null): int
+    {
+        $n = preg_match_all('/./us', $s);
+        return $n === false ? strlen($s) : $n;
+    }
+}
+if (!function_exists('mb_strtolower')) {
+    function mb_strtolower(string $s, ?string $encoding = null): string
+    {
+        return strtolower($s);
+    }
+}
+if (!function_exists('mb_substr')) {
+    function mb_substr(string $s, int $start, ?int $length = null, ?string $encoding = null): string
+    {
+        $chars = preg_split('//u', $s, -1, PREG_SPLIT_NO_EMPTY);
+        if ($chars === false) {
+            return substr($s, $start, $length);
+        }
+        return implode('', array_slice($chars, $start, $length));
+    }
+}

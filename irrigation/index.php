@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
+denyAdminOperationalAccess();
 
 $pdo = getDB();
 
@@ -23,7 +24,8 @@ if ($dateTo !== '' && strtotime($dateTo)) {
     $params[] = $dateTo;
 }
 
-$sql = 'SELECT i.*, c.crop_name FROM irrigation i JOIN crops c ON c.crop_id = i.crop_id';
+$sql = 'SELECT i.*, c.crop_name, COALESCE(op.full_name, ou.username) AS owner_name FROM irrigation i JOIN crops c ON c.crop_id = i.crop_id'
+     . ' LEFT JOIN users ou ON ou.user_id = c.user_id LEFT JOIN farmer_profiles op ON op.user_id = ou.user_id';
 if ($where) {
     $sql .= ' WHERE ' . implode(' AND ', $where);
 }
@@ -65,6 +67,7 @@ include __DIR__ . '/../includes/header.php';
         <tr>
           <th>Date</th>
           <th>Crop</th>
+          <th>Owner</th>
           <th>Amount (L)</th>
           <th>Method</th>
           <th>Status</th>
@@ -73,12 +76,13 @@ include __DIR__ . '/../includes/header.php';
       </thead>
       <tbody>
         <?php if (!$rows): ?>
-          <tr><td colspan="6" class="text-center text-muted py-4">No irrigation records found. <a href="add.php">Log one now</a>.</td></tr>
+          <tr><td colspan="7" class="text-center text-muted py-4">No irrigation records found. <a href="add.php">Log one now</a>.</td></tr>
         <?php endif; ?>
         <?php foreach ($rows as $r): ?>
           <tr>
             <td><?= fmtDate($r['irrigation_date']) ?><?= $r['irrigation_time'] ? ' &middot; ' . h(substr($r['irrigation_time'], 0, 5)) : '' ?></td>
             <td><a href="<?= basePath() ?>/crops/view.php?id=<?= (int) $r['crop_id'] ?>"><?= h($r['crop_name']) ?></a></td>
+            <td><?= $r['owner_name'] ? h($r['owner_name']) : '<span class="text-muted">Unassigned</span>' ?></td>
             <td><?= fmtNumber($r['water_amount'], 0) ?></td>
             <td><?= h($r['irrigation_method']) ?></td>
             <td><?= statusBadge($r['status']) ?></td>
@@ -86,6 +90,7 @@ include __DIR__ . '/../includes/header.php';
               <a href="view.php?id=<?= (int) $r['irrigation_id'] ?>" class="btn btn-sm btn-outline-secondary" title="View"><i class="bi bi-eye"></i></a>
               <a href="edit.php?id=<?= (int) $r['irrigation_id'] ?>" class="btn btn-sm btn-outline-secondary" title="Edit"><i class="bi bi-pencil"></i></a>
               <form action="delete.php" method="post" class="d-inline confirm-delete" data-confirm-message="Delete this irrigation record?">
+<?= csrfField() ?>
                 <input type="hidden" name="irrigation_id" value="<?= (int) $r['irrigation_id'] ?>">
                 <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
               </form>

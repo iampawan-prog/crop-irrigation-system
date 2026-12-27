@@ -1,11 +1,13 @@
 <?php
 /**
- * Shared page header.
+ * Shared page header (admin and farmer areas).
  * Expects (optionally) $pageTitle and $activeNav to be set before include.
  */
 $pageTitle = $pageTitle ?? APP_NAME;
 $activeNav = $activeNav ?? '';
 $base = basePath();
+$__user = currentUser();
+$__isFarmer = $__user && $__user['role'] === 'farmer';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,7 +25,7 @@ $base = basePath();
 <body>
 <div class="app-shell">
 
-  <?php include __DIR__ . '/sidebar.php'; ?>
+  <?php include __DIR__ . ($__isFarmer ? '/sidebar_farmer.php' : '/sidebar.php'); ?>
 
   <div class="app-main">
     <header class="app-topbar">
@@ -33,16 +35,27 @@ $base = basePath();
         </button>
         <h1 class="page-title"><?= h($pageTitle) ?></h1>
       </div>
+      <?php if (!$__isFarmer || $activeNav !== 'dashboard'): ?>
       <div class="dropdown">
         <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-          <i class="bi bi-person-circle"></i> <?= h($_SESSION['username'] ?? 'Account') ?>
+          <i class="bi bi-person-circle"></i> <?= h($__user['display_name'] ?? 'Account') ?>
         </button>
         <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="<?= $base ?>/auth/change-password.php"><i class="bi bi-key me-2"></i>Change password</a></li>
+          <?php if ($__isFarmer): ?>
+            <li><a class="dropdown-item" href="<?= $base ?>/farmer/profile.php"><i class="bi bi-person me-2"></i>My profile</a></li>
+          <?php else: ?>
+            <li><a class="dropdown-item" href="<?= $base ?>/auth/change-password.php"><i class="bi bi-key me-2"></i>Change password</a></li>
+          <?php endif; ?>
           <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item" href="<?= $base ?>/auth/logout.php"><i class="bi bi-box-arrow-right me-2"></i>Log out</a></li>
+          <li>
+            <form method="post" action="<?= $base ?>/auth/logout.php" class="m-0">
+              <?= csrfField() ?>
+              <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right me-2"></i>Log out</button>
+            </form>
+          </li>
         </ul>
       </div>
+      <?php endif; ?>
     </header>
 
     <main class="app-content">

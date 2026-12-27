@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
+denyAdminOperationalAccess();
 
 $pdo = getDB();
 $cropId = $_GET['id'] ?? null;
@@ -17,6 +18,10 @@ if (!$crop) {
     flash('error', 'Crop not found.');
     redirect(basePath() . '/crops/index.php');
 }
+
+$ownerStmt = $pdo->prepare('SELECT COALESCE(p.full_name, u.username) FROM users u LEFT JOIN farmer_profiles p ON p.user_id = u.user_id WHERE u.user_id = ?');
+$ownerStmt->execute([$crop['user_id']]);
+$ownerName = $crop['user_id'] ? $ownerStmt->fetchColumn() : null;
 
 $irr = $pdo->prepare('SELECT * FROM irrigation WHERE crop_id = ? ORDER BY irrigation_date DESC');
 $irr->execute([$cropId]);
@@ -57,6 +62,7 @@ include __DIR__ . '/../includes/header.php';
       <div class="col-sm-4 col-lg-2"><div class="text-muted small">Planted</div><div><?= fmtDate($crop['planting_date']) ?></div></div>
       <div class="col-sm-4 col-lg-2"><div class="text-muted small">Expected harvest</div><div><?= fmtDate($crop['expected_harvest_date']) ?></div></div>
       <div class="col-sm-4 col-lg-2"><div class="text-muted small">Status</div><div><?= cropStatusBadge($crop['status']) ?></div></div>
+      <div class="col-sm-4 col-lg-2"><div class="text-muted small">Owner</div><div><?= $ownerName ? h($ownerName) : '<span class="text-muted">Unassigned</span>' ?></div></div>
     </div>
     <?php if ($crop['notes']): ?>
       <hr><div class="text-muted small">Notes</div><div><?= nl2br(h($crop['notes'])) ?></div>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="150" x2="150" y1="0" y2="144" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8BC6DE"/><stop offset=".72" stop-color="#C6E5D1"/><stop offset="1" stop-color="#E8DEA8"/>
+    </linearGradient>
+    <linearGradient id="rice" x1="150" x2="150" y1="153" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86BC52"/><stop offset=".55" stop-color="#559B45"/><stop offset="1" stop-color="#2E713D"/>
+    </linearGradient>
+    <linearGradient id="wheat" x1="31" x2="86" y1="198" y2="277" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5D778"/><stop offset="1" stop-color="#C38E32"/>
+    </linearGradient>
+    <linearGradient id="plaster" x1="208" x2="245" y1="129" y2="176" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF0CF"/><stop offset="1" stop-color="#D8BD88"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0h300v280H0z" fill="url(#sky)"/>
+  <circle cx="253" cy="40" r="18" fill="#F7D275"/>
+  <circle cx="253" cy="40" r="27" fill="#F7D275" opacity=".14"/>
+  <path d="M34 50c2-8 13-11 19-4 7-8 20-5 22 5H34zm131-24c2-7 11-9 16-3 6-6 16-3 18 5h-34z" fill="#F6FBF1" opacity=".92"/>
+  <path d="m0 121 42-55 27 31 29-48 43 63 35-39 50 52H0z" fill="#779BA7"/>
+  <path d="m0 122 50-35 35 27 44-45 42 46 40-25 45 39v47H0z" fill="#567F65"/>
+  <path d="m74 97 26-48 18 27-13-6-8 5-8-2zm73 7 29-39 21 29-14-6-8 5-9-3z" fill="#EDF4E9" opacity=".95"/>
+  <path d="M0 135c39-17 70-16 104-2 31 13 62 16 94 4 38-15 66-16 102-4v63H0z" fill="#4C8751"/>
+  <path d="M0 160c40-21 75-18 111-2 37 16 70 18 105 2 31-14 57-16 84-9v61H0z" fill="#6AA34E"/>
+  <path d="M177 157V112m-16 45c0-17 5-29 16-38 12 10 17 22 16 38z" fill="#326A40"/>
+  <path d="M184 158v-31m-11 31c0-12 4-21 11-27 8 7 12 15 11 27z" fill="#43814A"/>
+  <circle cx="197" cy="163" r="11" fill="#4E9148"/><circle cx="266" cy="165" r="14" fill="#3C7944"/><circle cx="284" cy="171" r="9" fill="#5B9947"/>
+  <path d="M211 175v-35l27-22 29 22v35z" fill="url(#plaster)" stroke="#805B43" stroke-width="2"/>
+  <path d="m205 142 33-29 35 29-4 6-31-23-29 23z" fill="#A64F3F" stroke="#7E4037" stroke-width="2"/>
+  <path d="M232 151h12v24h-12z" fill="#77523A"/>
+  <path d="M215 149h10v10h-10zm34 0h10v10h-10z" fill="#78B7BB" stroke="#F8EAC8" stroke-width="2"/>
+  <path d="M270 182v-25l17-14 17 14v25z" fill="#EADAB8" stroke="#7B5C43" stroke-width="1.6"/>
+  <path d="m266 158 21-18 22 18-3 4-19-14-18 14z" fill="#B85C43"/><path d="M284 166h8v16h-8z" fill="#76523C"/>
+  <path d="M0 173c44-18 88-15 132 1 42 16 89 18 129 2 15-6 28-9 39-9v113H0z" fill="url(#rice)"/>
+  <path d="M-7 192c49-18 88-15 134 2 45 17 91 18 137 1 17-6 30-9 43-9M-9 216c49-18 91-15 138 2 45 17 92 18 138 0 17-6 30-8 43-8M-8 244c50-17 92-14 139 2 46 16 92 16 137-1 16-6 30-8 44-7" stroke="#C9DE7B" stroke-width="3"/>
+  <path d="M18 280c13-31 36-58 73-81m-36 81c13-28 35-52 70-72m-31 72c12-24 32-44 63-61m-19 61c10-19 27-34 51-48" stroke="#D7E788" stroke-width="2" opacity=".88"/>
+  <g stroke="#A87C30" stroke-linecap="round" stroke-width="1.5"><path d="M26 278v-67m12 67v-84m14 84v-72m14 72v-91m14 91v-76"/></g>
+  <g fill="url(#wheat)" stroke="#C39339" stroke-width=".8">
+    <path d="M26 224c-8-3-10-8-8-13 7 0 11 4 8 13m1-5c2-8 7-10 12-8-1 7-4 10-12 8m-1 20c-8-3-10-8-8-13 7 0 11 4 8 13m13-10c-8-3-10-8-8-13 7 0 11 4 8 13m1-5c2-8 7-10 12-8-1 7-4 10-12 8m-1 21c-8-3-10-8-8-13 7 0 11 4 8 13m15-11c-8-3-10-8-8-13 7 0 11 4 8 13m1-5c2-8 7-10 12-8-1 7-4 10-12 8m-1 23c-8-3-10-8-8-13 7 0 11 4 8 13m15-10c-8-3-10-8-8-13 7 0 11 4 8 13m1-5c2-8 7-10 12-8-1 7-4 10-12 8m-1 20c-8-3-10-8-8-13 7 0 11 4 8 13"/>
+  </g>
+  <g stroke="#D6E884" stroke-linecap="round" stroke-width="2">
+    <path d="M117 277v-26m0 15c-8-6-9-11-6-15 7 2 9 6 6 15m2-2c5-8 10-9 13-5-2 6-6 9-13 5"/>
+    <path d="M165 279v-26m0 15c-8-6-9-11-6-15 7 2 9 6 6 15m2-2c5-8 10-9 13-5-2 6-6 9-13 5"/>
+    <path d="M215 279v-24m0 14c-8-6-9-11-6-15 7 2 9 6 6 15m2-2c5-8 10-9 13-5-2 6-6 9-13 5"/>
+    <path d="M260 279v-25m0 15c-8-6-9-11-6-15 7 2 9 6 6 15m2-2c5-8 10-9 13-5-2 6-6 9-13 5"/>
+  </g>
+</svg>

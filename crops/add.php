@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
+denyAdminOperationalAccess();
 
 $pdo = getDB();
 $statuses = ['Planned', 'Growing', 'Ready for Harvest', 'Harvested'];
@@ -7,8 +8,9 @@ $statuses = ['Planned', 'Growing', 'Ready for Harvest', 'Harvested'];
 $values = [
     'crop_name' => '', 'crop_type' => '', 'variety' => '',
     'planting_date' => '', 'expected_harvest_date' => '',
-    'area' => '', 'status' => 'Planned', 'notes' => '',
+    'area' => '', 'status' => 'Planned', 'notes' => '', 'user_id' => '',
 ];
+$farmers = getAllFarmers($pdo);
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -32,11 +34,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!in_array($values['status'], $statuses, true)) {
         $errors[] = 'Invalid status selected.';
     }
+    $ownerId = null;
+    if ($values['user_id'] !== '') {
+        $ownerId = validFarmerId($pdo, $values['user_id']);
+        if ($ownerId === null) {
+            $errors[] = 'Please choose a valid farmer as the owner, or leave it unassigned.';
+        }
+    }
 
     if (!$errors) {
         $stmt = $pdo->prepare(
-            'INSERT INTO crops (crop_name, crop_type, variety, planting_date, expected_harvest_date, area, status, notes)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+            'INSERT INTO crops (crop_name, crop_type, variety, planting_date, expected_harvest_date, area, status, notes, user_id)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $stmt->execute([
             $values['crop_name'],
@@ -47,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $values['area'] !== '' ? $values['area'] : null,
             $values['status'],
             $values['notes'] ?: null,
+            $ownerId,
         ]);
 
         flash('success', 'Crop "' . $values['crop_name'] . '" added.');
@@ -71,6 +81,7 @@ include __DIR__ . '/../includes/header.php';
         <?php endif; ?>
 
         <form method="post" action="" novalidate>
+<?= csrfField() ?>
           <div class="row g-3">
             <div class="col-md-6">
               <label class="form-label">Crop name *</label>
@@ -101,6 +112,15 @@ include __DIR__ . '/../includes/header.php';
               <select name="status" class="form-select" required>
                 <?php foreach ($statuses as $s): ?>
                   <option value="<?= h($s) ?>" <?= $values['status'] === $s ? 'selected' : '' ?>><?= h($s) ?></option>
+                <?php endforeach; ?>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Owner (farmer)</label>
+              <select name="user_id" class="form-select">
+                <option value="">Unassigned (admin-managed)</option>
+                <?php foreach ($farmers as $f): ?>
+                  <option value="<?= (int) $f['user_id'] ?>" <?= (string) $values['user_id'] === (string) $f['user_id'] ? 'selected' : '' ?>><?= h($f['name']) ?> (<?= h($f['username']) ?>)</option>
                 <?php endforeach; ?>
               </select>
             </div>
