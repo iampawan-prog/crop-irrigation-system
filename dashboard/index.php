@@ -1,4 +1,4 @@
-<?php
+<?php // Testing my GitHub access
 require_once __DIR__ . '/../includes/auth.php';
 
 $pdo = getDB();
