@@ -26,7 +26,7 @@ function googleHttpJson(string $url, ?array $post = null): array
 function googleStartLogin(): void
 {
     if (!googleOAuthConfigured()) {
-        flash('error', 'Google sign-in is not configured yet. Please use your password or contact the administrator.');
+        flash('error', googleOAuthConfigurationMessage());
         redirect(basePath() . '/auth/login.php');
     }
     $state = bin2hex(random_bytes(32));
