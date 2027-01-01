@@ -49,6 +49,44 @@ To enable them, back up the database and import `database/migrations/002_sales_p
 6. **Log in** with the seeded administrator account (username `admin`, password `admin123`; you can also use the
    email `admin@farm.local`). Change this password immediately from the account menu -> **Change password**.
 
+## Google sign-in and password recovery
+
+1. Back up the database in phpMyAdmin, select `crop_irrigation_system`, then import
+   `database/migrations/005_google_auth_password_reset.sql`. It only adds two `users`
+   columns and a token table; existing accounts, roles, and password hashes are kept.
+   Run this migration once.
+2. Set these values in the local Apache configuration file
+   `C:\xampp\apache\conf\extra\httpd-xampp.conf`, outside the project:
+
+   ```apache
+   SetEnv GOOGLE_CLIENT_ID "your-client-id.apps.googleusercontent.com"
+   SetEnv GOOGLE_CLIENT_SECRET "your-client-secret"
+   SetEnv GOOGLE_REDIRECT_URI "http://localhost/crop-irrigation-system/auth/google-callback.php"
+   SetEnv APP_BASE_URL "http://localhost/crop-irrigation-system"
+   ```
+
+   Restart Apache. In Google Cloud Console, configure the OAuth consent screen and
+   create an OAuth client ID of type **Web application**. Set authorized JavaScript
+   origin to `http://localhost` and add the exact callback above as an authorized
+   redirect URI. Use the issued client ID and secret in the local Apache configuration.
+   Google sign-in is restricted to farmers; matching an admin email never grants admin
+   access.
+3. Password reset email uses PHP `mail()`. On XAMPP for Windows, configure the bundled
+   `C:\xampp\sendmail\sendmail.ini` with your provider's SMTP host, port, username, and
+   app password. Set `SMTP_FROM` in Apache, for example:
+   `SetEnv SMTP_FROM "no-reply@example.com"`. In `C:\xampp\php\php.ini`, set
+   `sendmail_path = "\"C:\xampp\sendmail\sendmail.exe\" -t"` and configure `SMTP` / `smtp_port`
+   if required by your Sendmail setup. Restart Apache and test delivery to an inbox you
+   control. Keep all SMTP credentials in XAMPP configuration outside this repository.
+4. Visit `http://localhost/crop-irrigation-system/auth/login.php`. Password recovery
+   sends one-time links that expire after 30 minutes. Google-only accounts are told to
+   continue with Google; existing password accounts and admins can still reset passwords.
+
+If the project uses a different local hostname/path, set `APP_BASE_URL` and
+`GOOGLE_REDIRECT_URI` accordingly. Google requires the callback to match exactly.
+`config/auth.php` reads environment variables only; it does not load secrets from files
+inside the repository.
+
 ## Project structure
 
 Matches the architecture document's folder plan exactly:
@@ -100,4 +138,3 @@ Matches the architecture document's folder plan exactly:
 - No IoT sensor integration or AI features.
 - No automated test suite (add one under §14 of the architecture doc's roadmap if
   your course requires it — PHPUnit against a test database is the natural fit).
-

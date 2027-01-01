@@ -1458,3 +1458,7 @@ a:hover { color: var(--color-primary-dark); }
 .sales-history .sales-table th, .sales-history .sales-table td { padding: .45rem .35rem; }
 @media (max-width: 950px) { .sales-layout { grid-template-columns: 1fr !important; } .sales-history { max-height: none; } }
 @media (max-width: 620px) { .sales-history .sales-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.auth-divider { display:flex; align-items:center; gap:.8rem; color:var(--color-muted); font-size:.78rem; margin:.2rem 0 1rem; }
+.auth-divider::before,.auth-divider::after { content:""; height:1px; flex:1; background:#dfe5dc; }
+.btn-google { display:flex; justify-content:center; align-items:center; gap:.7rem; min-height:46px; border:1px solid #dadce0; background:#fff; color:#3c4043; font-weight:600; }
+.btn-google:hover,.btn-google:focus { background:#f8f9fa; color:#202124; border-color:#c6c9cc; }
