@@ -96,15 +96,20 @@ $activeNav = 'purchases';
 include __DIR__ . '/../../includes/header.php';
 ?>
 
-<div class="row justify-content-center">
-  <div class="col-lg-8">
-    <div class="card">
-      <div class="card-header">Record a purchase</div>
-      <div class="card-body">
-        <?php include __DIR__ . '/_form.php'; ?>
-      </div>
-    </div>
+<div class="purchase-form-page">
+  <div class="purchase-page-heading">
+    <span class="purchase-heading-icon"><i class="bi bi-cart-plus-fill" aria-hidden="true"></i></span>
+    <div><h2>Add Purchase</h2><p>Record items purchased for your farm</p></div>
   </div>
+  <section class="purchase-form-card">
+    <div class="purchase-form-card-heading">
+      <h3>Purchase details</h3>
+      <p>Fields marked with * are required.</p>
+    </div>
+    <div class="purchase-form-card-body">
+      <?php include __DIR__ . '/_form.php'; ?>
+    </div>
+  </section>
 </div>
 <script src="<?= basePath() ?>/assets/js/sales-purchase.js"></script>
 <?php include __DIR__ . '/../../includes/footer.php'; ?>

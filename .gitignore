@@ -1,2 +1,9 @@
 .env
 *.log
+.env.*
+!.env.example
+
+# Local OAuth secrets and private provider credential files
+config/auth.local.php
+config/google-oauth-*.json
+client_secret*.json

@@ -22,7 +22,7 @@ $__isFarmer = $__user && $__user['role'] === 'farmer';
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <link href="<?= $base ?>/assets/css/style.css" rel="stylesheet">
 </head>
-<body>
+<body<?= !empty($purchasePage) ? ' class="purchase-management-shell"' : '' ?>>
 <div class="app-shell">
 
   <?php include __DIR__ . ($__isFarmer ? '/sidebar_farmer.php' : '/sidebar.php'); ?>
@@ -33,7 +33,9 @@ $__isFarmer = $__user && $__user['role'] === 'farmer';
         <button id="sidebarToggle" class="btn btn-sm btn-outline-secondary d-md-none" type="button" aria-label="Toggle menu">
           <i class="bi bi-list"></i>
         </button>
+        <?php if (empty($hideTopbarTitle)): ?>
         <h1 class="page-title"><?= h($pageTitle) ?></h1>
+        <?php endif; ?>
       </div>
       <?php if (!$__isFarmer || $activeNav !== 'dashboard'): ?>
       <div class="dropdown">

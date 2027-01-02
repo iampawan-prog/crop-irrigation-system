@@ -21,8 +21,8 @@ $base = basePath();
     <a class="nav-link <?= $activeNav === 'dashboard' ? 'active' : '' ?>" href="<?= $base ?>/farmer/dashboard.php">
       <i class="bi bi-house-door-fill" aria-hidden="true"></i> Dashboard
     </a>
-    <a class="nav-link <?= $activeNav === 'crops' ? 'active' : '' ?>" href="<?= $base ?>/farmer/crops/index.php">
-      <i class="bi bi-flower1" aria-hidden="true"></i> Crop Management
+    <a class="nav-link <?= $activeNav === 'crops' ? 'active' : '' ?>" href="<?= $base ?>/farmer/dashboard.php#your-crops">
+      <i class="bi bi-flower1" aria-hidden="true"></i> Your Crops
     </a>
     <a class="nav-link <?= $activeNav === 'irrigation' ? 'active' : '' ?>" href="<?= $base ?>/farmer/irrigation/index.php">
       <i class="bi bi-droplet-fill" aria-hidden="true"></i> Irrigation Management
@@ -39,7 +39,7 @@ $base = basePath();
     <a class="nav-link sidebar-nav-subitem <?= $activeNav === 'purchases' ? 'active' : '' ?>" href="<?= $base ?>/farmer/purchases/index.php">
       <i class="bi bi-cart-plus" aria-hidden="true"></i> Purchase
     </a>
-    <a class="nav-link <?= $activeNav === 'reports' ? 'active' : '' ?>" href="<?= $base ?>/farmer/reports/crops.php">
+    <a class="nav-link <?= $activeNav === 'reports' ? 'active' : '' ?>" href="<?= $base ?>/farmer/reports/index.php">
       <i class="bi bi-bar-chart-line" aria-hidden="true"></i> Reports
     </a>
     <a class="nav-link <?= $activeNav === 'profile' ? 'active' : '' ?>" href="<?= $base ?>/farmer/profile.php">
